@@ -155,18 +155,54 @@ function FindSquares(forestPlan: [string[]]): number {
   let totalRows = forestPlan.length;
   let totalColumn = forestPlan[0].length;
   let tree = "#";
+  let point1 = [0, 0];
+  let point2 = [0, 0];
+  let point3, point4;
+  let gapSize = 0;
+  let isNewRow = true;
+  let isNewCol = true;
 
-  let startColumn = 0;
-  let startRow = 0;
-  let col = 0,
-    row = 0;
+  do {
+    if (isNewRow) {
+      point1[1] = forestPlan[point1[0]].indexOf(tree);
+      isNewRow = false;
+    } else if (isNewCol) {
+      point1[1] = forestPlan[point1[0]].indexOf(tree, point1[1] + 1);
+      point2 = [point1[0], forestPlan[point1[0]].indexOf(tree, point1[1] + 1)];
+      isNewCol = false;
+    } else {
+      point2 = [point1[0], forestPlan[point1[0]].indexOf(tree, point2[1] + 1)];
+    }
 
-  while (col != -1) {
-    col = forestPlan[startColumn].indexOf(tree, startColumn);
-    for (let i = row + 1; i < totalRows - 1; i++) {}
-  }
+    if (point1[1] != -1 && point2[1] != -1) {
+      gapSize = point2[1] - point1[1];
+      if (point1[0] + gapSize < totalRows) {
+        point3 = [point1[0] + gapSize, point1[1]];
+        point4 = [point3[0], point2[1]];
+        if (IsTree(forestPlan, point3) && IsTree(forestPlan, point4)) {
+          totalSquare++;
+        }
+      }
+    }
+
+    console.log(point1, point2, point3, point4, totalSquare);
+
+    if (point1[1] == -1) {
+      //make sure all columns ran through before next row
+      point1[0]++; //next row check
+      point1[1] = 0; //reset col to start
+      isNewRow = true;
+    } else if (point2[1] == -1) {
+      isNewCol = true;
+    }
+  } while (point1[0] != totalColumn - 1 && point1[1] != -1);
 
   return totalSquare;
 }
 
-console.log(SplitForestGround(ForestGround));
+function IsTree(forestPlan: [string[]], point: number[]): Boolean {
+  const tree = "#";
+  return forestPlan[point[0]][point[1]] == tree;
+}
+
+console.log(FindSquares(SplitForestGround(ForestGround)));
