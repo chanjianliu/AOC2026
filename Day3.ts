@@ -160,11 +160,12 @@ function FindSquares(forestPlan: [string[]]): number {
   let point3, point4;
   let gapSize = 0;
   let isNewRow = true;
-  let isNewCol = true;
+  let isNewCol = false;
 
   do {
     if (isNewRow) {
       point1[1] = forestPlan[point1[0]].indexOf(tree);
+      point2 = [point1[0], forestPlan[point1[0]].indexOf(tree, point1[1] + 1)];
       isNewRow = false;
     } else if (isNewCol) {
       point1[1] = forestPlan[point1[0]].indexOf(tree, point1[1] + 1);
@@ -198,6 +199,12 @@ function FindSquares(forestPlan: [string[]]): number {
   } while (point1[0] != totalColumn - 1 && point1[1] != -1);
 
   return totalSquare;
+}
+
+function FindDiagonalSquare(forestPlan: [string[]]): number {
+  let totalDiagonalSquare = 0;
+
+  return totalDiagonalSquare;
 }
 
 function IsTree(forestPlan: [string[]], point: number[]): Boolean {
