@@ -201,10 +201,47 @@ function FindSquares(forestPlan: [string[]]): number {
   return totalSquare;
 }
 
-function FindDiagonalSquare(forestPlan: [string[]]): number {
+function ExtractTreePoints(forestPlan: [string[]]): Set<number[]> {
+  const tree = "#";
+  let treePoints = new Set<number[]>();
+  for (let i = 0; i < forestPlan.length; i++) {
+    for (let j = 0; j < forestPlan[i].length; j++) {
+      if (forestPlan[i][j] == tree) {
+        treePoints.add([i, j]);
+      }
+    }
+  }
+  return treePoints;
+}
+
+function FindDiagonalSquares(forestPlan: [string[]]): number {
+  let treePoints = ExtractTreePoints(forestPlan);
+
   let totalDiagonalSquare = 0;
 
+  for (let i = 0; i < treePoints.size; i++) {}
+
   return totalDiagonalSquare;
+}
+
+function FindPoint3And4(
+  point1: number[],
+  point2: number[],
+  isClockwise: boolean,
+): [number[], number[]] {
+  let point3 = [-1, -1];
+  let point4 = [-1, -1];
+  let dx = point2[0] - point1[0];
+  let dy = point2[1] - point1[1];
+
+  if (dx > 0 && dy >= 0) {
+    if (isClockwise) {
+      point3 = [point1[0] - dy];
+    } else {
+    }
+  }
+
+  return [point3, point4];
 }
 
 function IsTree(forestPlan: [string[]], point: number[]): Boolean {
@@ -212,4 +249,5 @@ function IsTree(forestPlan: [string[]], point: number[]): Boolean {
   return forestPlan[point[0]][point[1]] == tree;
 }
 
-console.log(FindSquares(SplitForestGround(ForestGround)));
+//console.log(FindSquares(SplitForestGround(ForestGround)));
+console.log(FindDiagonalSquares(SplitForestGround(ForestGround)));
