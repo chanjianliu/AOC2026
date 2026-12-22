@@ -201,13 +201,14 @@ function FindSquares(forestPlan: [string[]]): number {
   return totalSquare;
 }
 
-function ExtractTreePoints(forestPlan: [string[]]): Set<number[]> {
+function ExtractTreePoints(forestPlan: [string[]]): number[][] {
   const tree = "#";
-  let treePoints = new Set<number[]>();
+  let treePoints: number[][] = [];
+
   for (let i = 0; i < forestPlan.length; i++) {
     for (let j = 0; j < forestPlan[i].length; j++) {
-      if (forestPlan[i][j] == tree) {
-        treePoints.add([i, j]);
+      if (forestPlan[i][j] === tree) {
+        treePoints.push([i, j]);
       }
     }
   }
@@ -216,10 +217,24 @@ function ExtractTreePoints(forestPlan: [string[]]): Set<number[]> {
 
 function FindDiagonalSquares(forestPlan: [string[]]): number {
   let treePoints = ExtractTreePoints(forestPlan);
+  const treeMap = new Set(treePoints.map(([r, c]) => `${r},${c}`));
 
   let totalDiagonalSquare = 0;
 
-  for (let i = 0; i < treePoints.size; i++) {}
+  for (let i = 0; i < treePoints.length; i++) {
+    let point1 = treePoints[i];
+    for (let j = i + 1; j < treePoints.length; j++) {
+      let point2 = treePoints[j];
+      let clockwisePoints = FindPoint3And4(point1!, point2!, true);
+
+      if (
+        treeMap.has(`${clockwisePoints[0][0]},${clockwisePoints[0][1]}`) &&
+        treeMap.has(`${clockwisePoints[1][0]},${clockwisePoints[1][1]}`)
+      ) {
+        totalDiagonalSquare++;
+      }
+    }
+  }
 
   return totalDiagonalSquare;
 }
@@ -228,7 +243,7 @@ function FindPoint3And4(
   point1: number[],
   point2: number[],
   isClockwise: boolean,
-): [number[], number[]] {
+): number[][] {
   let point3 = [-1, -1];
   let point4 = [-1, -1];
   let dx = point2[0] - point1[0];
@@ -236,8 +251,11 @@ function FindPoint3And4(
 
   if (dx > 0 && dy >= 0) {
     if (isClockwise) {
-      point3 = [point1[0] - dy];
+      point3 = [point1[0] - dy, point1[1] + dx];
+      point4 = [point2[0] - dy, point2[1] + dx];
     } else {
+      point3 = [point1[0] + dy, point1[1] - dx];
+      point4 = [point2[0] + dy, point2[1] - dx];
     }
   }
 
